@@ -18,7 +18,7 @@ let package = Package(
         .package(name: "curvelib.swift", url: "https://github.com/tkey/curvelib.swift", from: "2.0.0"),
         .package(url: "https://github.com/attaswift/BigInt.git", from: "5.3.0"),
         .package(url: "https://github.com/torusresearch/fetch-node-details-swift.git", from: "9.0.1"),
-        .package(url: "https://github.com/torusresearch/torus-utils-swift.git", from: "11.0.0"),
+        .package(url: "https://github.com/torusresearch/torus-utils-swift.git", from: "12.0.0"),
         .package(url: "https://github.com/vapor/jwt-kit.git", from: "4.0.0"),
         .package(url: "https://github.com/auth0/JWTDecode.swift.git", from: "3.2.0"),
         .package(url: "https://github.com/segmentio/analytics-swift.git", from: "1.8.0")
