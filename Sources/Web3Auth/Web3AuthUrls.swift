@@ -43,7 +43,7 @@ public enum Web3AuthUrls {
 public let LOGIN_SOURCE_IOS = "web3auth-ios"
 public let LOGIN_SOURCE_FLUTTER = "web3auth-flutter"
 public let DEFAULT_SESSION_TIME = 30 * 86400
-public let authServiceVersion = "v11"
-public let walletServicesVersion = "v6"
-public let authDashboardVersion = "v11"
+public let authServiceVersion = "v12"
+public let walletServicesVersion = "v7"
+public let authDashboardVersion = "v12"
 public let walletAccountConstant = "wallet/account"

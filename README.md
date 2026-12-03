@@ -8,19 +8,17 @@ Checkout the official [Web3Auth Documentation](https://web3auth.io/docs) and [SD
 
 ## 🔁 Migrating from v10 → v11
 
-Auth v11 uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshToken`, `idToken`) and Wallet Services **v6**.
-
-This iOS release is **13.0.2** (Auth **v11**; includes `torus-utils-swift` 12.0.0 one-key flow).
+Auth v11+ uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshToken`, `idToken`). As of **13.1.0**, production/staging defaults are Auth/Dashboard **`/v12`** and Wallet Services **`/v7`** (aligned with `@web3auth/auth` 12.x and `@web3auth/ws-embed` 7.x). Includes `torus-utils-swift` 12.0.0 one-key flow.
 
 ### Steps
 
-1. Bump the dependency to **13.x**:
+1. Bump the dependency to **13.1.0+**:
    ```
-   pod 'Web3Auth', '13.0.2'
+   pod 'Web3Auth', '13.1.0'
    ```
    SPM: update the `web3auth-swift-sdk` package (requires `session-manager-swift` 7.0.1, `torus-utils-swift` 12.0.0, and `fetch-node-details-swift` 9.0.1).
 2. Remove any `MFALevel.DEFAULT` usages. Use only `OPTIONAL`, `MANDATORY`, or `NONE`.
-3. Stop hard-coding `/v10` auth or dashboard URLs. Rely on SDK defaults from `authBuildEnv` (`production` / `staging` use `/v11`; `testing` stays unversioned).
+3. Stop hard-coding auth, dashboard, or wallet URL versions. Rely on SDK defaults from `authBuildEnv` (`production` / `staging` use Auth/Dashboard `/v12` and Wallet `/v7`; `testing` stays unversioned).
 4. Constructing `Web3Auth(options:)` already rehydrates the session via citadel (SFA falls back to session-service when citadel authorize fails).
 5. Prefer `getAccessToken()` and `getUserInfoAsync()` when you need token-backed identity data. Use `refreshSession()` to re-authorize; `logout()` clears citadel tokens and invalidates the session-service row.
 6. Optional whitelabel legal links:
@@ -39,8 +37,8 @@ This iOS release is **13.0.2** (Auth **v11**; includes `torus-utils-swift` 12.0.
 | --- | --- |
 | Session | Citadel tokens via `AuthSessionManager` (SFA still falls back to session-service) |
 | Key reconstruction | `torus-utils-swift` 12.0.0 + `fetch-node-details-swift` 9.0.1 (one-key flow; SFA `retrieveShares` sends `indexes`, `nodePubKeys`, `recordId`, `authConnection`; no `useDkg` / `legacyMetadataHost`) |
-| Auth / dashboard URLs | `/v11` (do not hard-code `/v10`) |
-| Wallet Services | Host `/v6`; launch passes citadel `sessionId` + `accessToken` |
+| Auth / dashboard URLs | `/v12` (do not hard-code older `/v10` or `/v11`) |
+| Wallet Services | Host `/v7`; launch passes citadel `sessionId` + `accessToken` |
 | MFA | `MFALevel.DEFAULT` removed |
 | Login audit | `/start` `b64Params` include `recordId` and `loginSource` (`web3auth-ios` / `web3auth-flutter`) |
 | Whitelabel | Optional `tncLink`, `privacyPolicy` |
@@ -82,7 +80,7 @@ https://github.com/web3auth/web3auth-swift-sdk
 If you are using cocoapods , open the pod file and add 
 
 ```
-pod 'Web3Auth', '13.0.2'
+pod 'Web3Auth', '13.1.0'
 ```
 
 ## 🌟 Configuration
