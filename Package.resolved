@@ -114,8 +114,8 @@
         "repositoryURL": "https://github.com/torusresearch/torus-utils-swift.git",
         "state": {
           "branch": null,
-          "revision": "61d9ea26a8fb90ff50c3b2c4d3ec456060bf7a25",
-          "version": "11.0.0"
+          "revision": "c2c10c7e499e1c6f3b07bd9e7655be56d9153883",
+          "version": "12.0.0"
         }
       }
     ]

@@ -10,15 +10,15 @@ Checkout the official [Web3Auth Documentation](https://web3auth.io/docs) and [SD
 
 Auth v11 uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshToken`, `idToken`) and Wallet Services **v6**.
 
-This iOS release is **13.0.1** (Auth **v11**; patch after 13.0.0).
+This iOS release is **13.0.2** (Auth **v11**; includes `torus-utils-swift` 12.0.0 one-key flow).
 
 ### Steps
 
 1. Bump the dependency to **13.x**:
    ```
-   pod 'Web3Auth', '13.0.1'
+   pod 'Web3Auth', '13.0.2'
    ```
-   SPM: update the `web3auth-swift-sdk` package (requires `session-manager-swift` 7.0.1, `torus-utils-swift` 11.0.0, and `fetch-node-details-swift` 9.0.1).
+   SPM: update the `web3auth-swift-sdk` package (requires `session-manager-swift` 7.0.1, `torus-utils-swift` 12.0.0, and `fetch-node-details-swift` 9.0.1).
 2. Remove any `MFALevel.DEFAULT` usages. Use only `OPTIONAL`, `MANDATORY`, or `NONE`.
 3. Stop hard-coding `/v10` auth or dashboard URLs. Rely on SDK defaults from `authBuildEnv` (`production` / `staging` use `/v11`; `testing` stays unversioned).
 4. Constructing `Web3Auth(options:)` already rehydrates the session via citadel (SFA falls back to session-service when citadel authorize fails).
@@ -38,7 +38,7 @@ This iOS release is **13.0.1** (Auth **v11**; patch after 13.0.0).
 | Area | Change |
 | --- | --- |
 | Session | Citadel tokens via `AuthSessionManager` (SFA still falls back to session-service) |
-| Key reconstruction | `torus-utils-swift` 11.0.0 + `fetch-node-details-swift` 9.0.1 (SFA `retrieveShares` now sends `recordId` + `authConnection`) |
+| Key reconstruction | `torus-utils-swift` 12.0.0 + `fetch-node-details-swift` 9.0.1 (one-key flow; SFA `retrieveShares` sends `indexes`, `nodePubKeys`, `recordId`, `authConnection`; no `useDkg` / `legacyMetadataHost`) |
 | Auth / dashboard URLs | `/v11` (do not hard-code `/v10`) |
 | Wallet Services | Host `/v6`; launch passes citadel `sessionId` + `accessToken` |
 | MFA | `MFALevel.DEFAULT` removed |
@@ -82,7 +82,7 @@ https://github.com/web3auth/web3auth-swift-sdk
 If you are using cocoapods , open the pod file and add 
 
 ```
-pod 'Web3Auth', '13.0.1'
+pod 'Web3Auth', '13.0.2'
 ```
 
 ## 🌟 Configuration
