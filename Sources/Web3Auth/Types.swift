@@ -538,8 +538,7 @@ public struct LoginParams: Codable, Sendable {
 public struct ExtraLoginOptions: Codable, Sendable {
     public init(display: String? = nil, prompt: String? = nil, max_age: String? = nil, ui_locales: String? = nil,
                 id_token_hint: String? = nil, id_token: String? = nil, login_hint: String? = nil, acr_values: String? = nil, scope: String? = nil,
-                audience: String? = nil, connection: String? = nil, domain: String? = nil, client_id: String? = nil, redirect_uri: String? = nil, leeway: Int? = 0, userIdField: String? = nil, isUserIdCaseSensitive: Bool? = false, additionalParams: [String: String]? = nil, access_token: String? = nil,
-                flow_type: EmailFlowType = EmailFlowType.code) {
+                audience: String? = nil, connection: String? = nil, domain: String? = nil, client_id: String? = nil, redirect_uri: String? = nil, leeway: Int? = 0, userIdField: String? = nil, isUserIdCaseSensitive: Bool? = false, additionalParams: [String: String]? = nil, access_token: String? = nil) {
         self.display = display
         self.prompt = prompt
         self.max_age = max_age
@@ -559,7 +558,8 @@ public struct ExtraLoginOptions: Codable, Sendable {
         self.isUserIdCaseSensitive = isUserIdCaseSensitive
         self.additionalParams = additionalParams
         self.access_token = access_token
-        self.flow_type = EmailFlowType.code
+        // Email passwordless always uses OTP code; link flow is no longer supported.
+        self.flow_type = "code"
     }
 
     let display: String?
@@ -582,8 +582,8 @@ public struct ExtraLoginOptions: Codable, Sendable {
     let isUserIdCaseSensitive: Bool?
     let additionalParams: [String: String]?
     let access_token: String?
-    let flow_type: EmailFlowType?
-    
+    /// Always `"code"`; email link flow is no longer supported.
+    let flow_type: String
 
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -606,7 +606,8 @@ public struct ExtraLoginOptions: Codable, Sendable {
         isUserIdCaseSensitive = try values.decodeIfPresent(Bool.self, forKey: .isUserIdCaseSensitive)
         additionalParams = try values.decodeIfPresent([String: String].self, forKey: .additionalParams)
         access_token = try values.decodeIfPresent(String.self, forKey: .access_token)
-        flow_type = try values.decodeIfPresent(EmailFlowType.self, forKey: .flow_type) ?? EmailFlowType.code
+        // Ignore inbound values (including legacy "link"); always send OTP code.
+        flow_type = "code"
     }
 }
 
