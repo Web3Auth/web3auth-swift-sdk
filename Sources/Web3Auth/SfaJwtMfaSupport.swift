@@ -91,8 +91,7 @@ enum SfaJwtMfaSupport {
             userIdField: base.userIdField,
             isUserIdCaseSensitive: base.isUserIdCaseSensitive,
             additionalParams: base.additionalParams,
-            access_token: base.access_token,
-            flow_type: base.flow_type ?? .code
+            access_token: base.access_token
         )
     }
 

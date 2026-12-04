@@ -81,7 +81,7 @@ enum AnalyticsEvents {
     static let identityTokenFailed = "Identity Token Failed"
     static let mfaManagementSelected = "MFA Management Selected"
 
-    static let iosSdkVersion = "13.1.0"
+    static let iosSdkVersion = "13.1.1"
 }
 
 enum AnalyticsIntegrationType {
