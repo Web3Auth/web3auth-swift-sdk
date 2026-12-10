@@ -239,8 +239,8 @@ public struct Web3AuthOptions: Codable {
         self.chains = chains
         self.defaultChainId = defaultChainId
         self.enableLogging = enableLogging
-        if let sessionTime {
-            self.sessionTime = min(sessionTime, DEFAULT_SESSION_TIME)
+        if let sessionTime, sessionTime > 0 {
+            self.sessionTime = sessionTime
         } else {
             self.sessionTime = nil
         }
