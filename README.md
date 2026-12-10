@@ -12,11 +12,11 @@ Auth v11+ uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshT
 
 ### Steps
 
-1. Bump the dependency to **13.1.1+**:
+1. Bump the dependency to **13.1.2+**:
    ```
-   pod 'Web3Auth', '13.1.1'
+   pod 'Web3Auth', '13.1.2'
    ```
-   SPM: update the `web3auth-swift-sdk` package (requires `session-manager-swift` 7.0.1, `torus-utils-swift` 12.0.0, and `fetch-node-details-swift` 9.0.1).
+   SPM: update the `web3auth-swift-sdk` package (requires `session-manager-swift` 7.0.2, `torus-utils-swift` 12.0.0, and `fetch-node-details-swift` 9.0.1). Session `sessionTime` is passed through with no client max clamp (web parity); unset values still hydrate from project config or default to 30 days.
 2. Remove any `MFALevel.DEFAULT` usages. Use only `OPTIONAL`, `MANDATORY`, or `NONE`.
 3. Stop hard-coding auth, dashboard, or wallet URL versions. Rely on SDK defaults from `authBuildEnv` (`production` / `staging` use Auth/Dashboard `/v12` and Wallet `/v7`; `testing` stays unversioned).
 4. Constructing `Web3Auth(options:)` already rehydrates the session via citadel (SFA falls back to session-service when citadel authorize fails).
@@ -80,7 +80,7 @@ https://github.com/web3auth/web3auth-swift-sdk
 If you are using cocoapods , open the pod file and add 
 
 ```
-pod 'Web3Auth', '13.1.1'
+pod 'Web3Auth', '13.1.2'
 ```
 
 ## 🌟 Configuration

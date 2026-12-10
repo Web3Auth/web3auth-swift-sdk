@@ -78,8 +78,8 @@
         "repositoryURL": "https://github.com/Web3Auth/session-manager-swift.git",
         "state": {
           "branch": null,
-          "revision": "c4a9401e660624269e5367d0f439b647b6a0a419",
-          "version": "7.0.1"
+          "revision": "0f63e26da8d368fc433dafc50de6ed6865c427e2",
+          "version": "7.0.2"
         }
       },
       {
