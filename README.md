@@ -12,9 +12,9 @@ Auth v11+ uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshT
 
 ### Steps
 
-1. Bump the dependency to **13.1.2+**:
+1. Bump the dependency to **13.1.3+**:
    ```
-   pod 'Web3Auth', '13.1.2'
+   pod 'Web3Auth', '13.1.3'
    ```
    SPM: update the `web3auth-swift-sdk` package (requires `session-manager-swift` 7.0.2, `torus-utils-swift` 12.0.0, and `fetch-node-details-swift` 9.0.1). Session `sessionTime` is passed through with no client max clamp (web parity); unset values still hydrate from project config or default to 30 days.
 2. Remove any `MFALevel.DEFAULT` usages. Use only `OPTIONAL`, `MANDATORY`, or `NONE`.
@@ -80,7 +80,7 @@ https://github.com/web3auth/web3auth-swift-sdk
 If you are using cocoapods , open the pod file and add 
 
 ```
-pod 'Web3Auth', '13.1.2'
+pod 'Web3Auth', '13.1.3'
 ```
 
 ## 🌟 Configuration

@@ -83,7 +83,7 @@ public class Web3Auth: NSObject {
             clientId: options.clientId,
             network: options.web3AuthNetwork,
             buildEnv: fndBuildEnv,
-            serverTimeOffset: options.sessionTime ?? 0,
+            serverTimeOffset: 0,
             enableOneKey: true,
             source: options.isFlutterAnalytics ? LOGIN_SOURCE_FLUTTER : LOGIN_SOURCE_IOS
         )
